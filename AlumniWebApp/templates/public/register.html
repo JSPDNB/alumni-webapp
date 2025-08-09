@@ -1,0 +1,142 @@
+<!-- register.html -->
+{% load static %}
+{% load form_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alumni Registration</title>
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Alumni Registration</h2>
+
+    <form method="POST" action="{% url 'alumni_register' %}">
+      {% csrf_token %}
+
+      <!-- First Row: First Name, Middle Name, Last Name -->
+      <div class="row mb-3">
+        <div class="col">
+          <label>First Name</label>
+          {{ form.first_name|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <label>Middle Name</label>
+          {{ form.middle_name|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <label>Last Name</label>
+          {{ form.last_name|add_class:"form-control" }}
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label>Address</label>
+        {{ form.address|add_class:"form-control" }}
+      </div>
+
+      <!-- Birthdate and Contact -->
+      <div class="row mb-3">
+        <div class="col">
+          <label>Birthdate</label>
+          {{ form.birthdate|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <label>Contact Number</label>
+          {{ form.contact_number|add_class:"form-control" }}
+        </div>
+      </div>
+
+      <!-- Sex and Civil Status -->
+      <div class="row mb-3">
+        <div class="col">
+          <label>Sex</label>
+          {{ form.sex|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <label>Status</label>
+          {{ form.civil_status|add_class:"form-control" }}
+        </div>
+      </div>
+
+      <!-- Program -->
+      <div class="mb-3">
+        <label>Program</label>
+        {{ form.program|add_class:"form-control" }}
+      </div>
+      <!-- Batch Year -->
+    <div class="mb-3">
+      <label>Batch Year</label>
+      {{ form.batch_year|add_class:"form-control" }}
+    </div>
+
+      <!-- Job Status and Industry -->
+      <div class="row mb-3">
+        <div class="col">
+          <label>Current Job Status</label>
+          {{ form.job_status|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <div id="industry-field" style="display:none;">
+            <label>If employed, what industry?</label>
+            {{ form.industry|add_class:"form-control" }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Email and Username -->
+      <div class="mb-3">
+        <label>Email</label>
+        {{ form.email|add_class:"form-control" }}
+      </div>
+      <div class="mb-3">
+        <label>Username (Optional)</label>
+        {{ form.username|add_class:"form-control" }}
+      </div>
+
+      <!-- Password and Confirm -->
+      <div class="row mb-3">
+        <div class="col">
+          <label>Password</label>
+          {{ form.password|add_class:"form-control" }}
+        </div>
+        <div class="col">
+          <label>Confirm Password</label>
+          {{ form.confirm_password|add_class:"form-control" }}
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="mb-3 form-check">
+        {{ form.agreed_terms|add_class:"form-check-input" }}
+        <label class="form-check-label" for="id_agreed_terms">I agree to the Terms & Conditions</label>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+
+      <p class="text-center mt-3">
+        Already have an account? <a href="{% url 'alumni_login' %}">Login here</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- Show industry field when employed -->
+  <script>
+    const jobStatusSelect = document.getElementById("id_job_status");
+    const industryField = document.getElementById("industry-field");
+
+    if (jobStatusSelect) {
+      function toggleIndustry() {
+        industryField.style.display = jobStatusSelect.value === "Employed" ? "block" : "none";
+      }
+      toggleIndustry();
+      jobStatusSelect.addEventListener("change", toggleIndustry);
+    }
+  </script>
+</body>
+</html>

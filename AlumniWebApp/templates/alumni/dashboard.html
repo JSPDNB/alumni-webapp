@@ -1,0 +1,158 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alumni Dashboard</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8fafc;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #0d6efd;
+    }
+    .navbar-brand, .nav-link, .navbar-text {
+      color: #fff !important;
+    }
+
+    /* Dashboard Box */
+    .dashboard-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-top: 40px;
+    }
+
+    /* Make Tab Names Always Visible */
+    .nav-tabs .nav-link {
+      color: #0d6efd;           /* Blue text for inactive tabs */
+      background-color: #e9ecef; /* Light gray background for inactive tabs */
+      border: 1px solid #dee2e6;
+      font-weight: 500;
+    }
+
+    /* Highlight the Active Tab */
+    .nav-tabs .nav-link.active {
+      background-color: #0d6efd; /* Blue background */
+      color: #fff !important;    /* White text for active tab */
+      border-color: #0d6efd;     /* Match border with active background */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Alumni Portal</a>
+      <div class="d-flex">
+        <span class="navbar-text me-3">Welcome, John Doe</span>
+        <a href="login.html" class="btn btn-outline-light btn-sm">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <div class="container">
+    <div class="dashboard-box">
+      <h2 class="text-primary text-center mb-4">Alumni Dashboard</h2>
+
+      <!-- Tabs Navigation -->
+      <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" id="announcements-tab" data-bs-toggle="tab" data-bs-target="#announcements" type="button">Announcements</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button">Events</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="idrequest-tab" data-bs-toggle="tab" data-bs-target="#idrequest" type="button">Alumni ID Request</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="careers-tab" data-bs-toggle="tab" data-bs-target="#careers" type="button">Careers</button>
+        </li>
+      </ul>
+
+      <!-- Tabs Content -->
+      <div class="tab-content" id="dashboardTabsContent">
+
+        <!-- Announcements Tab -->
+        <div class="tab-pane fade show active" id="announcements">
+          <h5 class="text-success">Latest Announcements</h5>
+          <ul class="list-group">
+            <li class="list-group-item">
+              <strong>Alumni Homecoming 2025</strong> – Join us this December! <a href="#">Read more</a>
+            </li>
+            <li class="list-group-item">
+              <strong>New Library Wing Opening</strong> – Alumni invited for the ribbon-cutting. <a href="#">Read more</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Events Tab -->
+        <div class="tab-pane fade" id="events">
+          <h5 class="text-success">Upcoming Events</h5>
+          <div class="list-group">
+            <div class="list-group-item">
+              <h6>Job Fair 2025</h6>
+              <p>Date: Sept 15, 2025 – Venue: University Hall</p>
+              <button class="btn btn-sm btn-primary">Register</button>
+            </div>
+            <div class="list-group-item">
+              <h6>Charity Run</h6>
+              <p>Date: Oct 10, 2025 – Venue: City Park</p>
+              <button class="btn btn-sm btn-primary">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alumni ID Request Tab -->
+        <div class="tab-pane fade" id="idrequest">
+          <h5 class="text-success">Request Your Alumni ID</h5>
+          <form>
+            <div class="mb-3">
+              <label>Full Name</label>
+              <input type="text" class="form-control" value="John Doe" readonly>
+            </div>
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" class="form-control" value="johndoe@email.com" readonly>
+            </div>
+            <div class="mb-3">
+              <label>Upload Photo</label>
+              <input type="file" class="form-control">
+            </div>
+            <button class="btn btn-primary">Submit Request</button>
+          </form>
+        </div>
+
+        <!-- Careers Tab -->
+        <div class="tab-pane fade" id="careers">
+          <h5 class="text-success">Career Opportunities</h5>
+          <div class="list-group">
+            <div class="list-group-item">
+              <h6>Software Developer – ABC Corp</h6>
+              <p>Location: Manila | <a href="#">View Details</a></p>
+            </div>
+            <div class="list-group-item">
+              <h6>Marketing Specialist – XYZ Inc</h6>
+              <p>Location: Cebu | <a href="#">View Details</a></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
